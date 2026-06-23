@@ -26,6 +26,7 @@ def calculator():
                 result = "Error: Division by Zero "    
             except Exception:
                 result = "Error"   
-    return render_template("index.html, expression=expression, result=result") 
+    return render_template("index.html", expression=expression, result=result)
+
 if __name__ == "__main__":
-    app.run(debug=True)                
+    app.run(debug=True)     

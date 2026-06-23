@@ -4,46 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Python Calculator</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1gmkeYI5bL9HyQjHGTAI/DF3nQ1GB6LvqA3fV3uzLlTSiJ1cpgj7+9iV1WYsuz0x" crossorigin="anonymous">
     <style>
-        .calc-btn { width: 100%; height: 60px; font-size: 1.25rem; font-weight: bold; }
-        .display-box { font-size: 1.5rem; text-align: right; background-color: #f8f9fa;}
+        body { background: radial-gradient(circle at top, #2a2d38, #11131a); color: #f1f3f5; }
+        .calc-btn { width: 100%; height: 60px; font-size: 1.25rem; font-weight: 700; border-radius: 0.8rem; }
+        .display-box { font-size: 1.5rem; text-align: right; background-color: #1b1f2a; color: #f8f9fa; border: 1px solid #3b4154; }
+        .screen-box { min-height: 3.5rem; }
+        .card-container { width: 100%; max-width: 380px; }
+        .card-custom { background: linear-gradient(180deg, rgba(20,24,34,0.98), rgba(12,14,22,0.98)); border: 1px solid rgba(255,255,255,0.08); }
+        .btn-operator { background-color: #ff9f1c; border-color: #ff9f1c; color: #111'; }
+        .btn-operator:hover { background-color: #e08810; }
+        .btn-action { background-color: #d6336c; border-color: #d6336c; color: #fff; }
+        .btn-action:hover { background-color: #b82a5b; }
+        .btn-equal { background-color: #0d6efd; border-color: #0d6efd; color: #fff; }
+        .btn-equal:hover { background-color: #0a58ca; }
+        .btn-number { background-color: #2c3041; border-color: #3b4154; color: #f8f9fa; }
+        .btn-number:hover { background-color: #3b4154; }
+        .result-box { min-height: 2.8rem; background-color: rgba(68, 77, 109, 0.85); }
     </style>
 </head>
 
-<body class="bg-light d-flex align-items-center justify-content-center vh-100">
-    <div class="card p-4 shadow" style="width: 320px;">
+<body class="d-flex align-items-center justify-content-center vh-100">
+    <div class="card p-4 shadow card-container card-custom">
         <form method="POST" id="calcForm">
             <input type="hidden" name="expression" id="expressionInput" value="{{ expression }}">
             <div class="mb-3">
-             <input type="text" class="form-control display-box mb-1 id="screen" value="{{ expression }}"readonly placeholder="0">
-             <input type="text" class="form-control display-box text-success" value="{{ result }}" readonly placeholder="Result">
+             <input type="text" class="form-control display-box screen-box mb-2" id="screen" value="{{ expression }}" readonly placeholder="0">
+             <input type="text" class="form-control display-box result-box" value="{{ result }}" readonly placeholder="Result">
             </div>
             
             <div class="row g-2">
-                <div class="col-3"><button type="submit" name="action" value="clear" class="btn btn-danger calc-btn">C</button></div>
-                <div class="col-3"><button type="button" onclick="press('(')" class="btn btn-secondary calc-btn">(</button></div>
-                <div class="col-3"><button type="button" onclick="press(')')" class="btn btn-secondary calc-btn">)</button></div> 
-                <div class="col-3"><button type="button" ondblclick="press('/')" class="btn btn-warning calc-btn">/</button></div>
+                <div class="col-3"><button type="submit" name="action" value="clear" class="btn btn-action calc-btn">C</button></div>
+                <div class="col-3"><button type="button" onclick="press('(')" class="btn btn-operator calc-btn">(</button></div>
+                <div class="col-3"><button type="button" onclick="press(')')" class="btn btn-operator calc-btn">)</button></div> 
+                <div class="col-3"><button type="button" onclick="press('/')" class="btn btn-operator calc-btn">/</button></div>
                  
-                <div class="col-3"><button type="button" onclick="press('7')" class="btn btn-outline-dark calc-btn">7</button></div>
-                <div class="col-3"><button type="button" onclick="press('8')" class="btn btn-outline-dark calc-btn">8</button></div>
-                <div class="col-3"><button type="button" onclick="press('9')" class="btn btn-outline-dark calc-btn">9</button></div>
-                <div class="col-3"><button type="button" onload="press('*')" class="btn btn-warning calc-btn">*</button></div>
+                <div class="col-3"><button type="button" onclick="press('7')" class="btn btn-number calc-btn">7</button></div>
+                <div class="col-3"><button type="button" onclick="press('8')" class="btn btn-number calc-btn">8</button></div>
+                <div class="col-3"><button type="button" onclick="press('9')" class="btn btn-number calc-btn">9</button></div>
+                <div class="col-3"><button type="button" onclick="press('*')" class="btn btn-operator calc-btn">*</button></div>
 
-                <div class="col-3"><button type="button" onclick="press('4')" class="btn btn-outline-dark calc-btn">4</button></div>
-                <div class="col-3"><button type="button" onclick="press('5')" class="btn btn-outline-dark calc-btn">5</button></div>
-                <div class="col-3"><button type="button" onclick="press('6')" class="btn btn-outline-dark calc-btn">6</button></div>
-                <div class="col-3"><button type="button" onclick="press('-')" class="btn btn-warning calc-btn">-</button></div>
+                <div class="col-3"><button type="button" onclick="press('4')" class="btn btn-number calc-btn">4</button></div>
+                <div class="col-3"><button type="button" onclick="press('5')" class="btn btn-number calc-btn">5</button></div>
+                <div class="col-3"><button type="button" onclick="press('6')" class="btn btn-number calc-btn">6</button></div>
+                <div class="col-3"><button type="button" onclick="press('-')" class="btn btn-operator calc-btn">-</button></div>
 
-                <div class="col-3"><button type="button" onclick="press('1')" class="btn btn-outline-dark calc-btn">1</button></div>
-                <div class="col-3"><button type="button" onclick="press('2')" class="btn btn-outline-dark calc-btn">2</button></div>
-                <div class="col-3"><button type="button" onclick="press('3')" class="btn btn-outline-dark calc-btn">3</button></div>
-                <div class="col-3"><button type="button" onclick="press('+')" class="btn btn-warning calc-btn">+</button></div>
+                <div class="col-3"><button type="button" onclick="press('1')" class="btn btn-number calc-btn">1</button></div>
+                <div class="col-3"><button type="button" onclick="press('2')" class="btn btn-number calc-btn">2</button></div>
+                <div class="col-3"><button type="button" onclick="press('3')" class="btn btn-number calc-btn">3</button></div>
+                <div class="col-3"><button type="button" onclick="press('+')" class="btn btn-operator calc-btn">+</button></div>
 
-                <div class="col-3"><button type="button" onclick="press('0')" class="btn btn-outline-dark calc-btn">0</button></div>
-                <div class="col-3"><button type="button" onclick="press('.')" class="btn btn-outline-dark calc-btn">.</button></div>
-                <div class="col-3"><button type="submit" name="action" value="equal" class="btn btn-success calc-btn">=</button></div>
+                <div class="col-6"><button type="button" onclick="press('0')" class="btn btn-number calc-btn">0</button></div>
+                <div class="col-3"><button type="button" onclick="press('.')" class="btn btn-number calc-btn">.</button></div>
+                <div class="col-3"><button type="submit" name="action" value="equal" class="btn btn-equal calc-btn">=</button></div>
 
             </div>
         </form>
