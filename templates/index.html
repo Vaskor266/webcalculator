@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Python Calculator</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        .calc-btn { width: 100%; height: 60px; font-size: 1.25rem; font-weight: bold; }
+        .display-box { font-size: 1.5rem; text-align: right; background-color: #f8f9fa;}
+    </style>
+</head>
+
+<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+    <div class="card p-4 shadow" style="width: 320px;">
+        <form method="POST" id="calcForm">
+            <input type="hidden" name="expression" id="expressionInput" value="{{ expression }}">
+            <div class="mb-3">
+             <input type="text" class="form-control display-box mb-1 id="screen" value="{{ expression }}"readonly placeholder="0">
+             <input type="text" class="form-control display-box text-success" value="{{ result }}" readonly placeholder="Result">
+            </div>
+            
+            <div class="row g-2">
+                <div class="col-3"><button type="submit" name="action" value="clear" class="btn btn-danger calc-btn">C</button></div>
+                <div class="col-3"><button type="button" onclick="press('(')" class="btn btn-secondary calc-btn">(</button></div>
+                <div class="col-3"><button type="button" onclick="press(')')" class="btn btn-secondary calc-btn">)</button></div> 
+                <div class="col-3"><button type="button" ondblclick="press('/')" class="btn btn-warning calc-btn">/</button></div>
+                 
+                <div class="col-3"><button type="button" onclick="press('7')" class="btn btn-outline-dark calc-btn">7</button></div>
+                <div class="col-3"><button type="button" onclick="press('8')" class="btn btn-outline-dark calc-btn">8</button></div>
+                <div class="col-3"><button type="button" onclick="press('9')" class="btn btn-outline-dark calc-btn">9</button></div>
+                <div class="col-3"><button type="button" onload="press('*')" class="btn btn-warning calc-btn">*</button></div>
+
+                <div class="col-3"><button type="button" onclick="press('4')" class="btn btn-outline-dark calc-btn">4</button></div>
+                <div class="col-3"><button type="button" onclick="press('5')" class="btn btn-outline-dark calc-btn">5</button></div>
+                <div class="col-3"><button type="button" onclick="press('6')" class="btn btn-outline-dark calc-btn">6</button></div>
+                <div class="col-3"><button type="button" onclick="press('-')" class="btn btn-warning calc-btn">-</button></div>
+
+                <div class="col-3"><button type="button" onclick="press('1')" class="btn btn-outline-dark calc-btn">1</button></div>
+                <div class="col-3"><button type="button" onclick="press('2')" class="btn btn-outline-dark calc-btn">2</button></div>
+                <div class="col-3"><button type="button" onclick="press('3')" class="btn btn-outline-dark calc-btn">3</button></div>
+                <div class="col-3"><button type="button" onclick="press('+')" class="btn btn-warning calc-btn">+</button></div>
+
+                <div class="col-3"><button type="button" onclick="press('0')" class="btn btn-outline-dark calc-btn">0</button></div>
+                <div class="col-3"><button type="button" onclick="press('.')" class="btn btn-outline-dark calc-btn">.</button></div>
+                <div class="col-3"><button type="submit" name="action" value="equal" class="btn btn-success calc-btn">=</button></div>
+
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function press(val) {
+            const expInput = document.getElementById('expressionInput');
+            const screen = document.getElementById('screen');
+            expInput.value += val;
+            screen.value = expInput.value;
+
+        }
+
+    </script>
+
+    
+
+    
+    
+</body>
+</html>
